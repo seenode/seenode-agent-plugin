@@ -103,6 +103,8 @@ Omit `git_commit_sha` for the newest commit on the configured branch; pass a SHA
 
 Prefer the **deploy** skill for new apps (`create_application`, optional `create_database` → `link_database_to_application`). Require pushed GitHub/GitLab repo + connected provider (`get_git_connections`). Use `inspect_repository` when build/run hints are unclear. Static: `application_type="static"` with `publish_directory` (and optional `client_side_routing`); skip DB/run/port.
 
+Before creating, name the region. `list_application_regions` returns `code`, `city`, and `createDefault`. Use the `createDefault` entry when the user did not choose a place, and say that code and city in the approval plan. Pass `region_code` when they want another listed region. Do not stop to ask when they did not mention a region. `duplicate_application` stays in the source application's region.
+
 ## Storage
 
 Persistent volumes: see the **storage** skill (`list_application_storage`, `create_application_storage`, …). Size tiers come from `list_storage_packages`. **Not supported for static** (API 400).
@@ -115,4 +117,4 @@ Persistent volumes: see the **storage** skill (`list_application_storage`, `crea
 
 ## Relevant tools
 
-`list_applications`, `get_application`, `create_application`, `update_application`, `restart_application`, `duplicate_application`, `list_application_packages`, `list_storage_packages`, `get_build_settings`, `list_images`, `update_build_settings`, `get_deployments`, `create_deployment`, `wait_for_deployment`, `cancel_deployment`, `get_git_connections`, `inspect_repository`, `get_credit_balance`
+`list_applications`, `get_application`, `list_application_regions`, `create_application`, `update_application`, `restart_application`, `duplicate_application`, `list_application_packages`, `list_storage_packages`, `get_build_settings`, `list_images`, `update_build_settings`, `get_deployments`, `create_deployment`, `wait_for_deployment`, `cancel_deployment`, `get_git_connections`, `inspect_repository`, `get_credit_balance`
