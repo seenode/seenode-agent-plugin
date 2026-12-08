@@ -106,7 +106,8 @@ Prefer explicit tags such as `node-22`, `python-3.12` (pass as `runtime` string)
 Skip this step for **static** sites (no server, no DB link). If a container app needs a DB:
 
 1. `list_databases` — reuse an existing workspace DB when appropriate (`get_database` / `get_database_state`).
-2. To create:
+2. Name the region before creating. Call `list_database_regions`. Use the `createDefault` entry when the user did not choose a place. Pass `region_code` when they did. Say the code and city in the approval plan, for example `us-central (Chicago)`. Do not stop to ask when they did not mention a region.
+3. To create:
 
 ```
 list_database_packages()   # optional paid tier; omit package_id for free-trial/cheapest
@@ -114,23 +115,24 @@ get_credit_balance()       # confirm before paid package
 create_database(
   database_type="postgresql"|"mysql",   # default postgresql — not "postgres"
   database_version=null,
+  region_code=null,   # omit for the createDefault region; set to a listed code otherwise
   custom_name=null,
   project_id=null,
   package_id=null
 )
 ```
 
-3. Poll until ready:
+4. Poll until ready:
 
 ```
 get_database_state(database_id=...)
 ```
 
-4. **Do not** ask the user to paste DB passwords. After the app exists, wire with `link_database_to_application` (step 7).
+5. **Do not** ask the user to paste DB passwords. After the app exists, wire with `link_database_to_application` (step 7).
 
 ### 6. Propose one plan, then create the application
 
-Summarize for approval: app type, repo/branch, runtime, build/run commands (or publish directory), port, env keys (names only), DB plan, optional storage. Then:
+Summarize for approval: app type, region (`code` and city, for example `us-central (Chicago)`), repo/branch, runtime, build/run commands (or publish directory), port, env keys (names only), DB plan, optional storage. Call `list_application_regions` when the user names a place. Otherwise use the `createDefault` region and do not stop to ask. Pass `region_code` only when it is not that default. Duplicates stay on the source application's region. Then:
 
 **Web / worker / private:**
 
@@ -149,6 +151,7 @@ create_application(
   secret_keys=["..."],
   package_id=null,
   project_id=null|<id>,
+  region_code=null,   # omit for the createDefault region
   custom_name=null|"..."
 )
 ```
@@ -168,6 +171,7 @@ create_application(
   environment_variables={...},
   secret_keys=["..."],
   project_id=null|<id>,
+  region_code=null,   # omit for the createDefault region
   custom_name=null|"..."
 )
 ```
@@ -229,6 +233,7 @@ On `SUCCESSFUL`, summarize with a markdown link to the default domain, e.g. [Ope
 ## Cross-cutting rules
 
 - Runtime ≠ env var → `list_images` / create `runtime` / `update_build_settings`
+- Region → `list_application_regions` / `list_database_regions`. Name the `createDefault` city and code before creating. Pass `region_code` only when the user wants another listed region.
 - Package ≠ runtime → `list_application_packages` / `list_database_packages` + `update_application` / `update_database`
 - Env changes **restart** containers; build-settings / `create_deployment` **rebuild**
 - Static env is **build-time** — `set_environment_variables` does not restart a container; follow with `create_deployment`
@@ -244,7 +249,7 @@ On `SUCCESSFUL`, summarize with a markdown link to the default domain, e.g. [Ope
 
 ## Relevant tools
 
-`get_current_workspace`, `get_workspace_limits`, `get_workspace_services_brief`, `get_credit_balance`, `list_projects`, `create_project`, `get_git_connections`, `connect_git_provider`, `list_git_repositories`, `list_git_branches`, `inspect_repository`, `list_images`, `list_application_packages`, `list_database_packages`, `list_databases`, `create_database`, `get_database_state`, `list_applications`, `create_application`, `get_application`, `update_build_settings`, `link_database_to_application`, `list_storage_packages`, `create_application_storage`, `create_deployment`, `wait_for_deployment`, `get_deployments`, `cancel_deployment`, `get_application_logs`, `set_environment_variables`, `add_domain`, `check_domain_status`
+`get_current_workspace`, `get_workspace_limits`, `get_workspace_services_brief`, `get_credit_balance`, `list_projects`, `create_project`, `get_git_connections`, `connect_git_provider`, `list_git_repositories`, `list_git_branches`, `inspect_repository`, `list_images`, `list_application_packages`, `list_application_regions`, `list_database_packages`, `list_database_regions`, `list_databases`, `create_database`, `get_database_state`, `list_applications`, `create_application`, `get_application`, `update_build_settings`, `link_database_to_application`, `list_storage_packages`, `create_application_storage`, `create_deployment`, `wait_for_deployment`, `get_deployments`, `cancel_deployment`, `get_application_logs`, `set_environment_variables`, `add_domain`, `check_domain_status`
 
 ## Related skills
 

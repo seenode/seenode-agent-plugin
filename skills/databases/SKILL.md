@@ -37,15 +37,19 @@ Secret-looking fields (passwords, connection strings) are **redacted** in MCP re
 ```
 get_credit_balance()
 list_database_packages()   # optional; omit package_id for free-trial/cheapest create-enabled package
+list_database_regions()    # code, city, createDefault
 create_database(
   database_type="postgresql"|"mysql",
   database_version=null,
+  region_code=null,   # omit for the createDefault region
   custom_name=null,
   description=null,
   project_id=null,
   package_id=null
 )
 ```
+
+Name the region in the approval plan as `code` (city), for example `us-central (Chicago)`. Use the `createDefault` entry when the user did not choose a place, and pass `region_code` when they did. Do not stop to ask when they did not mention a region.
 
 Provisioning is asynchronous. Poll:
 
@@ -119,7 +123,7 @@ Verify with app runtime logs / a successful deploy — not by echoing secrets.
 
 ## Relevant tools
 
-`list_databases`, `get_database`, `get_database_state`, `list_database_packages`, `create_database`, `update_database`, `rotate_database_user_password`, `link_database_to_application`, `get_database_metrics`, `get_credit_balance`
+`list_databases`, `get_database`, `get_database_state`, `list_database_packages`, `list_database_regions`, `create_database`, `update_database`, `rotate_database_user_password`, `link_database_to_application`, `get_database_metrics`, `get_credit_balance`
 
 ## Related skills
 

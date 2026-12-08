@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Region choice on creates: `list_application_regions` and `list_database_regions`. Name the `createDefault` city and code before creating, and pass `region_code` when the user wants another listed region.
+
 ### Changed
 
 - Skills and docs say workspace and call `list_workspaces`, `get_current_workspace`, `get_workspace_limits`, `get_workspace_services_brief`, and `get_workspace_usage` (response keys `workspace`, `workspaces`, `workspaceUsage`)
